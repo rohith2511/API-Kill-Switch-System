@@ -1,0 +1,32 @@
+{
+  "api_gateway_request": {
+    "resource": "/",
+    "path": "/",
+    "httpMethod": "GET",
+    "headers": {
+      "Host": "example.execute-api.us-east-1.amazonaws.com"
+    },
+    "body": null,
+    "isBase64Encoded": false
+  },
+  "sns_alarm_event": {
+    "Records": [
+      {
+        "EventSource": "aws:sns",
+        "Sns": {
+          "Message": "{\"AlarmName\":\"api-request-spike-alarm\",\"NewStateValue\":\"ALARM\",\"Reason\":\"Threshold Crossed\"}"
+        }
+      }
+    ]
+  },
+  "sns_ok_event": {
+    "Records": [
+      {
+        "EventSource": "aws:sns",
+        "Sns": {
+          "Message": "{\"AlarmName\":\"api-request-spike-alarm\",\"NewStateValue\":\"OK\",\"Reason\":\"Recovered\"}"
+        }
+      }
+    ]
+  }
+}

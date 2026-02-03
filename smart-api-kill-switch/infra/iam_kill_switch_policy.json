@@ -1,0 +1,32 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DynamoDbReadWriteConfig",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:UpdateItem"
+      ],
+      "Resource": "arn:aws:dynamodb:REGION:ACCOUNT_ID:table/api-usage-rules"
+    },
+    {
+      "Sid": "ApiGatewayUpdateStage",
+      "Effect": "Allow",
+      "Action": [
+        "apigateway:PATCH"
+      ],
+      "Resource": "arn:aws:apigateway:REGION::/restapis/REST_API_ID/stages/STAGE_NAME"
+    },
+    {
+      "Sid": "CloudWatchLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

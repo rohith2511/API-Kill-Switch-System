@@ -1,0 +1,30 @@
+{
+  "AlarmName": "api-request-spike-alarm",
+  "AlarmDescription": "Trigger kill-switch when API requests per minute exceed threshold.",
+  "Namespace": "AWS/ApiGateway",
+  "MetricName": "Count",
+  "Dimensions": [
+    {
+      "Name": "ApiName",
+      "Value": "YOUR_API_NAME"
+    },
+    {
+      "Name": "Stage",
+      "Value": "prod"
+    }
+  ],
+  "Statistic": "Sum",
+  "Period": 60,
+  "EvaluationPeriods": 1,
+  "DatapointsToAlarm": 1,
+  "Threshold": 100,
+  "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+  "TreatMissingData": "notBreaching",
+  "ActionsEnabled": true,
+  "AlarmActions": [
+    "arn:aws:sns:REGION:ACCOUNT_ID:api-usage-alerts"
+  ],
+  "OKActions": [
+    "arn:aws:sns:REGION:ACCOUNT_ID:api-usage-alerts"
+  ]
+}
